@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Rajalakshmi 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a40, #0f2027); /* dark gradient */
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-top: 100px;
+      color: #ffffff;
+      text-shadow: 2px 2px 5px #8e44ad;
+      animation: fadeIn 2s ease-in-out;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin: 20px;
+      animation: fadeIn 3s ease-in-out;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, #ccc, #3f3f91); /* default dark blue */
+      border-radius: 50% 50% 45% 55%;
+      animation: float 8s infinite ease-in;
+      opacity: 0.9;
+    }
+    .balloon:after {
+      content: "";
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      width: 2px;
+      height: 40px;
+      background: #ddd;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday, Rajalakshmi 🎂</h1>
+  <p>Wishing you a day filled with love, laughter, and endless happiness 💖</p>
+  <p>May your dreams soar as high as these balloons 🎈</p>
+  
+
+  <!-- Balloons -->
+  <div class="balloon" style="left:5%; animation-delay:0s; background: radial-gradient(circle at 30% 30%, #ccc, #6c3483);"></div>
+  <div class="balloon" style="left:15%; animation-delay:2s; background: radial-gradient(circle at 30% 30%, #ccc, #512e5f);"></div>
+  <div class="balloon" style="left:25%; animation-delay:4s; background: radial-gradient(circle at 30% 30%, #ccc, #154360); border-radius: 55% 45% 50% 50%;"></div>
+  <div class="balloon" style="left:35%; animation-delay:1s; background: radial-gradient(circle at 30% 30%, #ccc, #0e6251);"></div>
+  <div class="balloon" style="left:45%; animation-delay:3s; background: radial-gradient(circle at 30% 30%, #ccc, #7b241c);"></div>
+  <div class="balloon" style="left:55%; animation-delay:1.5s; background: radial-gradient(circle at 30% 30%, #ccc, #1b2631); border-radius: 48% 52% 55% 45%;"></div>
+  <div class="balloon" style="left:65%; animation-delay:2.5s; background: radial-gradient(circle at 30% 30%, #ccc, #4a235a);"></div>
+  <div class="balloon" style="left:75%; animation-delay:3.5s; background: radial-gradient(circle at 30% 30%, #ccc, #17202a); border-radius: 50% 50% 60% 40%;"></div>
+  <div class="balloon" style="left:85%; animation-delay:0.5s; background: radial-gradient(circle at 30% 30%, #ccc, #2e4053);"></div>
+  <div class="balloon" style="left:95%; animation-delay:1.8s; background: radial-gradient(circle at 30% 30%, #ccc, #1c2833); border-radius: 53% 47% 49% 51%;"></div>
+
+  <!-- 🎵 Background music -->
+  <audio id="birthdayMusic" autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2023/03/30/audio_9e39fe9d8b.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    function launchConfetti() {
+      const duration = 5 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 7,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 7,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+
+    // Autoplay music with unmute workaround
+    window.addEventListener('DOMContentLoaded', () => {
+      const music = document.getElementById('birthdayMusic');
+      music.muted = true;
+      music.play().then(() => {
+        setTimeout(() => {
+          music.muted = false;
+        }, 500);
+      }).catch((err) => {
+        console.warn('Autoplay failed:', err);
+      });
+    });
+
+    // Launch confetti
+    window.onload = launchConfetti;
+  </script>
+</body>
+</html>
